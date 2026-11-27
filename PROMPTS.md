@@ -78,3 +78,154 @@ make the following changes to the webpage:
 - reduce the simplygo app section by summarising the content 
 - remove simplygo portal and include the chatbot icon
 ```
+
+---
+
+## Prompt 5
+
+```text
+under the concession cards page, exclude the designs section as it is standard design
+```
+
+---
+
+## Prompt 6
+
+```text
+for the monthly travel pass breakeven estimator, it should be extended to other concession cards too
+```
+
+---
+
+## Prompt 7
+
+```text
+ez-link motoring card is not the same as ez-link motoring service and ev charging should not be parked under cards & charms too, suggest to rename the menu category
+```
+
+---
+
+## Prompt 8
+
+```text
+install disqus-react and embed a discussion forum at the bottom of the main page using the following code. Do not wrap anything in CSS:
+
+import { DiscussionEmbed } from 'disqus-react';
+
+<DiscussionEmbed
+    shortname='simplygo-uiux'
+    config={
+        {
+            url: this.props.article.url,
+            identifier: this.props.article.id,
+            title: this.props.article.title,
+            language: 'en' 
+        }
+    }
+/>
+```
+
+---
+
+## Prompt 9
+
+```text
+1. add a serverless connection that pulls data from LTA's data mall using the following end points: https://datamall2.mytransport.sg/ltaodataservice/TrafficIncidentsand https://datamall2.mytransport.sg/ltaodataservice/TrainServiceAlerts # Every request needs the header:  AccountKey: <LTA_ACCOUNT_KEY>  
+2. Store this in /api at project root level (not the source file) 
+3. include a /health.ts and /trafficincidents.ts and /trainservicealerts within the same subfolder 
+4. Do not hard code any key, I will input them manually.
+5. incorporate this into the webpage under the hero banner section.
+```
+
+- **Attachment**: `/public/assets/aistudio/Screenshot_2026-11-27_121310_8ac34add.png` (Website objective, required APIs, and customer experience sticky-note board)
+
+---
+
+## Prompt 10
+
+```text
+apply the 10 heuristics where applicable
+```
+
+- **Attachment**: `/public/assets/aistudio/Screenshot_2026-11-26_155712_497ef95b.png` (Nielsen's 10 Usability Heuristics reference chart)
+
+---
+
+## Prompt 11
+
+```text
+1. add a serverless connection that pulls data from data.gov.sg using the following end points:
+https://api-open.data.gov.sg/v2/real-time/api/rainfall
+2. store this in /api at project root level (not the src file)
+3. include a /health.ts and /rainfall.ts within the same subfolder
+```
+
+---
+
+## Prompt 12
+
+```text
+review the comments left in disqus and share with me what you would suggest to edit before implementation.
+```
+
+---
+
+## Prompt 13
+
+```text
+ok let's implement it
+```
+
+---
+
+## Prompt 14
+
+```text
+1. suggest edits to address shervon's comment on the visual weightage and prioritising of elements.
+2. check if traffic and mrt api is connected, if it isn't, please fix 
+3. are we able to split mrt/lrt to the individual lines, instead of an overarching identifier 
+4. update "check stock & hours" to "check stock & operating hours". 
+5. Instead of stating "onemap", change to "get directions" 
+6. List the locations according to alphabetical
+```
+
+---
+
+## Prompt 15
+
+```text
+1. proceed with suggestion on the comment 
+2. under the SimplyGo app section, change the "open" button to "learn more" for all the different features.
+```
+
+---
+
+## Prompt 16
+
+```text
+1. no need to "learn more about [feature]" just keep to a static "Learn more about the app".
+2. error message for location access - "... or pick an area above" should be "... or pick an area in the dropdown menu on the left" or provide shorter alternative. 
+3. replace disqus code with this: 
+import { DiscussionEmbed } from 'disqus-react';
+
+<DiscussionEmbed
+ shortname='simplygo-api'
+    config={
+        {
+            url: this.props.article.url,
+            identifier: this.props.article.id,
+            title: this.props.article.title,
+            language: 'EN'
+        }
+    }
+/>
+```
+
+---
+
+## Prompt 17
+
+```text
+collate all prompts into the PROMPTS.md file
+```
+

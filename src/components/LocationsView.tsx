@@ -63,7 +63,7 @@ export function LocationsView({
       loc.station.toLowerCase().includes(q) ||
       loc.region.toLowerCase().includes(q);
     return matchesCat && matchesRegion && matchesQuery;
-  });
+  }).sort((a, b) => a.name.localeCompare(b.name));
 
   const handleEnquirySubmit = (e: React.FormEvent) => {
     e.preventDefault();

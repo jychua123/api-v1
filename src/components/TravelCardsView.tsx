@@ -260,16 +260,30 @@ export function TravelCardsView({
               </div>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div
+              className={`grid grid-cols-1 sm:grid-cols-2 ${
+                filteredDesigns.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'
+              } gap-6`}
+            >
               {filteredDesigns.map((design) => {
                 const stockInfo = officeStockMap[design.id];
-                const isSoldOut = stockInfo?.status === 'sold-out';
+                const isSoldOutHere = stockInfo?.status === 'sold-out';
+                const alternateOffices = isSoldOutHere
+                  ? TICKET_OFFICES.filter((office) => {
+                      if (office.id === selectedOffice.id) return false;
+                      const s =
+                        TICKET_OFFICE_STOCK[office.id]?.[design.id]?.status;
+                      return s === 'available' || s === 'low';
+                    })
+                  : [];
+                const soldOutEverywhere =
+                  isSoldOutHere && alternateOffices.length === 0;
 
                 return (
                   <div
                     key={design.id}
                     className={`border border-slate-200 rounded-2xl p-5 bg-white flex flex-col justify-between ${
-                      isSoldOut ? 'opacity-90' : ''
+                      soldOutEverywhere ? 'opacity-85' : ''
                     }`}
                   >
                     <div>
@@ -283,7 +297,7 @@ export function TravelCardsView({
                             loop
                             playsInline
                             className={`max-h-40 rounded-lg w-auto object-contain ${
-                              isSoldOut ? 'grayscale opacity-75' : ''
+                              soldOutEverywhere ? 'grayscale opacity-70' : ''
                             }`}
                           />
                         ) : (
@@ -292,7 +306,7 @@ export function TravelCardsView({
                             alt={design.name}
                             fallbackLabel={design.name}
                             className={`max-h-36 w-auto object-contain ${
-                              isSoldOut ? 'grayscale opacity-75' : ''
+                              soldOutEverywhere ? 'grayscale opacity-70' : ''
                             }`}
                           />
                         )}
@@ -310,10 +324,29 @@ export function TravelCardsView({
 
                     <div className="mt-4 pt-3 border-t border-slate-100 space-y-2.5 text-xs">
                       {stockInfo && (
-                        <StockStatusIndicator
-                          status={stockInfo.status}
-                          detail={stockInfo.note}
-                        />
+                        <div className="space-y-1.5">
+                          <StockStatusIndicator
+                            status={stockInfo.status}
+                            detail={stockInfo.note}
+                          />
+                          {isSoldOutHere && alternateOffices.length > 0 && (
+                            <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                              <span className="text-slate-600 font-medium">
+                                Also in stock at:
+                              </span>
+                              {alternateOffices.map((alt) => (
+                                <button
+                                  key={alt.id}
+                                  type="button"
+                                  onClick={() => setSelectedOfficeId(alt.id)}
+                                  className="px-2 py-0.5 rounded-md bg-[#ebf2f9] hover:bg-[#dce8f5] text-[#316aa1] font-semibold transition-colors cursor-pointer"
+                                >
+                                  {alt.name.replace(' Ticket Office', '')}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
                       )}
                       <p className="font-bold text-[#316aa1] tabular-nums">
                         {design.priceOrFee}

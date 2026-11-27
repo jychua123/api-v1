@@ -237,10 +237,10 @@ export interface TicketOfficeOption {
 
 export const TICKET_OFFICES: TicketOfficeOption[] = [
   {
-    id: 'raffles-place',
-    name: 'Raffles Place Ticket Office',
-    station: 'Raffles Place MRT (NS26 / EW14)',
-    updatedAt: 'Updated 5 mins ago',
+    id: 'ang-mo-kio',
+    name: 'Ang Mo Kio Ticket Office',
+    station: 'Ang Mo Kio MRT (NS16)',
+    updatedAt: 'Updated 6 mins ago',
   },
   {
     id: 'dhoby-ghaut',
@@ -249,16 +249,16 @@ export const TICKET_OFFICES: TicketOfficeOption[] = [
     updatedAt: 'Updated 8 mins ago',
   },
   {
+    id: 'raffles-place',
+    name: 'Raffles Place Ticket Office',
+    station: 'Raffles Place MRT (NS26 / EW14)',
+    updatedAt: 'Updated 5 mins ago',
+  },
+  {
     id: 'serangoon',
     name: 'Serangoon Ticket Office',
     station: 'Serangoon MRT (NE12 / CC13)',
     updatedAt: 'Updated 12 mins ago',
-  },
-  {
-    id: 'ang-mo-kio',
-    name: 'Ang Mo Kio Ticket Office',
-    station: 'Ang Mo Kio MRT (NS16)',
-    updatedAt: 'Updated 6 mins ago',
   },
   {
     id: 'woodlands',
@@ -274,10 +274,10 @@ export const TICKET_OFFICE_STOCK: Record<
   Record<string, { status: StockStatus; note: string }>
 > = {
   'raffles-place': {
-    'minions-mahjong-charm': { status: 'low', note: 'Under 10 left at counter' },
+    'minions-mahjong-charm': { status: 'low', note: '6 left at counter' },
     'simplygo-ezlink-series-charm': {
       status: 'sold-out',
-      note: 'Restocking next week',
+      note: 'Sold out at this office',
     },
     'simplygo-ezlink-classic': { status: 'available', note: 'In stock at counter' },
     'ezlink-standard-card': { status: 'available', note: 'In stock at counter' },
@@ -286,10 +286,10 @@ export const TICKET_OFFICE_STOCK: Record<
     'minions-mahjong-charm': { status: 'available', note: 'In stock at counter' },
     'simplygo-ezlink-series-charm': {
       status: 'low',
-      note: 'Limited pieces left',
+      note: '3 left at counter',
     },
     'simplygo-ezlink-classic': { status: 'available', note: 'In stock at counter' },
-    'ezlink-standard-card': { status: 'low', note: 'Few cards remaining' },
+    'ezlink-standard-card': { status: 'low', note: '5 left at counter' },
   },
   serangoon: {
     'minions-mahjong-charm': {
@@ -298,13 +298,13 @@ export const TICKET_OFFICE_STOCK: Record<
     },
     'simplygo-ezlink-series-charm': {
       status: 'sold-out',
-      note: 'Sold out islandwide',
+      note: 'Sold out at this office',
     },
     'simplygo-ezlink-classic': { status: 'available', note: 'In stock at counter' },
     'ezlink-standard-card': { status: 'available', note: 'In stock at counter' },
   },
   'ang-mo-kio': {
-    'minions-mahjong-charm': { status: 'low', note: '4 pieces remaining' },
+    'minions-mahjong-charm': { status: 'low', note: '4 left at counter' },
     'simplygo-ezlink-series-charm': {
       status: 'sold-out',
       note: 'Sold out at this office',
@@ -318,7 +318,7 @@ export const TICKET_OFFICE_STOCK: Record<
       status: 'sold-out',
       note: 'Sold out at this office',
     },
-    'simplygo-ezlink-classic': { status: 'low', note: 'Low counter stock' },
+    'simplygo-ezlink-classic': { status: 'low', note: '7 left at counter' },
     'ezlink-standard-card': { status: 'available', note: 'In stock at counter' },
   },
 };
@@ -897,15 +897,15 @@ export interface ServiceLocation {
 
 export const SERVICE_LOCATIONS: ServiceLocation[] = [
   {
-    id: 'loc-1',
-    officeId: 'raffles-place',
-    name: 'Raffles Place SimplyGo Ticket Office',
+    id: 'loc-5',
+    officeId: 'ang-mo-kio',
+    name: 'Ang Mo Kio SimplyGo Ticket Office',
     category: 'ticket-office',
-    region: 'Central',
-    station: 'Raffles Place MRT (NS26 / EW14)',
-    address: 'Concourse Level, near Exit A, Singapore 048619',
+    region: 'North',
+    station: 'Ang Mo Kio MRT (NS16)',
+    address: '2450 Ang Mo Kio Ave 8, Concourse Level, Singapore 569811',
     hours: 'Daily · 10:00 AM – 9:00 PM',
-    services: ['Card Purchase', 'Top-Up', 'Concession Renewal', 'Card Conversion'],
+    services: ['Card Purchase', 'Top-Up', 'Concession Pass Purchase'],
   },
   {
     id: 'loc-9',
@@ -917,6 +917,47 @@ export const SERVICE_LOCATIONS: ServiceLocation[] = [
     address: '60A Orchard Rd, #B2-06 NEL Concourse, Singapore 238890',
     hours: 'Daily · 10:00 AM – 9:00 PM',
     services: ['Card & Charm Purchase', 'Top-Up', 'Concession Renewal'],
+  },
+  {
+    id: 'loc-7',
+    name: 'HarbourFront Self-Help Ticketing Machine',
+    category: 'kiosk',
+    region: 'Central',
+    station: 'HarbourFront MRT (NE1 / CC29)',
+    address: 'Concourse Level, near VivoCity Exit E, Singapore 098585',
+    hours: 'Daily · 5:30 AM – 12:30 AM',
+    services: ['Top-Up', 'SimplyGo Card Conversion', 'Singapore Tourist Pass Purchase'],
+  },
+  {
+    id: 'loc-4',
+    name: 'Jurong East SimplyGo Ticketing Service Centre',
+    category: 'service-centre',
+    region: 'West',
+    station: 'Jurong East MRT (NS1 / EW24)',
+    address: '10 Jurong East St 12, Concourse Level, Singapore 609690',
+    hours: 'Daily · 10:00 AM – 6:00 PM',
+    services: ['Concession Card Replacement', 'Penalty Fee Settlement', 'Card Conversion'],
+  },
+  {
+    id: 'loc-1',
+    officeId: 'raffles-place',
+    name: 'Raffles Place SimplyGo Ticket Office',
+    category: 'ticket-office',
+    region: 'Central',
+    station: 'Raffles Place MRT (NS26 / EW14)',
+    address: 'Concourse Level, near Exit A, Singapore 048619',
+    hours: 'Daily · 10:00 AM – 9:00 PM',
+    services: ['Card Purchase', 'Top-Up', 'Concession Renewal', 'Card Conversion'],
+  },
+  {
+    id: 'loc-6',
+    name: 'Serangoon Self-Help Ticketing Kiosk Bank',
+    category: 'kiosk',
+    region: 'North-East',
+    station: 'Serangoon MRT (NE12 / CC13)',
+    address: 'North-East Line Concourse, near Exit C, Singapore 556082',
+    hours: 'Daily · 5:30 AM – 12:30 AM',
+    services: ['Cash & Cashless Top-Up', 'SimplyGo Card Conversion', 'Monthly Pass Renewal', 'Balance Receipt'],
   },
   {
     id: 'loc-10',
@@ -948,47 +989,6 @@ export const SERVICE_LOCATIONS: ServiceLocation[] = [
     address: 'Tampines Bus Interchange Concourse, Singapore 529508',
     hours: 'Daily · 10:00 AM – 6:00 PM',
     services: ['New Concession Application', 'Lost Card Replacement', 'Senior / Student Card Support'],
-  },
-  {
-    id: 'loc-4',
-    name: 'Jurong East SimplyGo Ticketing Service Centre',
-    category: 'service-centre',
-    region: 'West',
-    station: 'Jurong East MRT (NS1 / EW24)',
-    address: '10 Jurong East St 12, Concourse Level, Singapore 609690',
-    hours: 'Daily · 10:00 AM – 6:00 PM',
-    services: ['Concession Card Replacement', 'Penalty Fee Settlement', 'Card Conversion'],
-  },
-  {
-    id: 'loc-5',
-    officeId: 'ang-mo-kio',
-    name: 'Ang Mo Kio SimplyGo Ticket Office',
-    category: 'ticket-office',
-    region: 'North',
-    station: 'Ang Mo Kio MRT (NS16)',
-    address: '2450 Ang Mo Kio Ave 8, Concourse Level, Singapore 569811',
-    hours: 'Daily · 10:00 AM – 9:00 PM',
-    services: ['Card Purchase', 'Top-Up', 'Concession Pass Purchase'],
-  },
-  {
-    id: 'loc-6',
-    name: 'Serangoon Self-Help Ticketing Kiosk Bank',
-    category: 'kiosk',
-    region: 'North-East',
-    station: 'Serangoon MRT (NE12 / CC13)',
-    address: 'North-East Line Concourse, near Exit C, Singapore 556082',
-    hours: 'Daily · 5:30 AM – 12:30 AM',
-    services: ['Cash & Cashless Top-Up', 'SimplyGo Card Conversion', 'Monthly Pass Renewal', 'Balance Receipt'],
-  },
-  {
-    id: 'loc-7',
-    name: 'HarbourFront Self-Help Ticketing Machine',
-    category: 'kiosk',
-    region: 'Central',
-    station: 'HarbourFront MRT (NE1 / CC29)',
-    address: 'Concourse Level, near VivoCity Exit E, Singapore 098585',
-    hours: 'Daily · 5:30 AM – 12:30 AM',
-    services: ['Top-Up', 'SimplyGo Card Conversion', 'Singapore Tourist Pass Purchase'],
   },
   {
     id: 'loc-8',

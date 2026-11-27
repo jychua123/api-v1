@@ -105,7 +105,7 @@ export function AppScreensView({
         />
 
         {/* Header */}
-        <div className="max-w-3xl mb-7">
+        <div className="max-w-3xl mb-5">
           <p className="text-sm font-semibold text-[#3f84c5]">
             SimplyGo Mobile Experience
           </p>
@@ -115,6 +115,18 @@ export function AppScreensView({
           <p className="mt-2 text-base text-slate-600">
             Select any screen below to inspect the mobile layout and try everyday commuter actions.
           </p>
+        </div>
+
+        {/* Heuristic #1: Clear Interactive Preview / Simulation Banner */}
+        <div className="mb-7 px-4 py-3 rounded-xl bg-[#ebf2f9] border border-[#316aa1]/25 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#142333]">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#316aa1] text-white text-[11px] font-bold uppercase tracking-wide">
+              Preview Mode
+            </span>
+            <span>
+              Interactive walkthrough using sample demo cards. Actions here are simulated—no real payments or real card changes are made.
+            </span>
+          </div>
         </div>
 
         {/* Segmented Screen Switcher */}
@@ -209,8 +221,8 @@ export function AppScreensView({
                     <div className="flex items-center gap-2 font-medium">
                       <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
                       <span className="tabular-nums">
-                        Added ${lastTopUp.amount.toFixed(2)} to{' '}
-                        <strong>{lastTopUp.cardName}</strong>.
+                        Simulated +${lastTopUp.amount.toFixed(2)} top-up on demo card{' '}
+                        <strong>{lastTopUp.cardName}</strong> (no real charge).
                       </span>
                     </div>
                     <button
@@ -353,9 +365,9 @@ export function AppScreensView({
                               card.autoTopUpAmount || 30
                             );
                             setAutoTopUpSavedMsg(
-                              `${card.nickname}: Auto Top-Up ${
+                              `Simulated update on ${card.nickname}: Auto Top-Up ${
                                 nextState ? 'enabled' : 'paused'
-                              }.`
+                              } (demo only).`
                             );
                           }}
                           className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
@@ -507,7 +519,7 @@ export function AppScreensView({
                       </h4>
                       <p className="text-sm text-slate-600 mt-1 tabular-nums">
                         {passRenewed
-                          ? 'Active until 30 Dec 2026 (Renewed)'
+                          ? 'Simulated renewal active until 30 Dec 2026 (demo only)'
                           : 'Current pass valid until 30 Nov 2026'}
                       </p>
                     </div>

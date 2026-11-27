@@ -79,16 +79,66 @@ interface ReferenceTown {
 
 const STORAGE_TOWN_KEY = 'simplygo_preferred_town';
 
+interface RailLineMeta {
+  code: string;
+  name: string;
+  color: string;
+  aliases: string[];
+}
+
+const MRT_LRT_LINES: RailLineMeta[] = [
+  { code: 'NSL', name: 'North-South Line', color: '#d42e12', aliases: ['NSL', 'NORTH-SOUTH', 'NORTH SOUTH'] },
+  { code: 'EWL', name: 'East-West Line', color: '#009645', aliases: ['EWL', 'CGL', 'EAST-WEST', 'EAST WEST', 'CHANGI'] },
+  { code: 'NEL', name: 'North East Line', color: '#9900aa', aliases: ['NEL', 'NORTH EAST', 'NORTH-EAST'] },
+  { code: 'CCL', name: 'Circle Line', color: '#fa9e0d', aliases: ['CCL', 'CEL', 'CIRCLE'] },
+  { code: 'DTL', name: 'Downtown Line', color: '#005ec4', aliases: ['DTL', 'DOWNTOWN'] },
+  { code: 'TEL', name: 'Thomson-East Coast Line', color: '#9d5b25', aliases: ['TEL', 'THOMSON'] },
+  { code: 'BPL', name: 'Bukit Panjang LRT', color: '#748477', aliases: ['BPL', 'BUKIT PANJANG'] },
+  { code: 'SKL', name: 'Sengkang LRT', color: '#748477', aliases: ['SKL', 'STC', 'SENGKANG'] },
+  { code: 'PGL', name: 'Punggol LRT', color: '#748477', aliases: ['PGL', 'PTC', 'PUNGGOL'] },
+];
+
+function getAffectedLineCodes(
+  hasTrainAlert: boolean,
+  segments: TrainAlertSegment[],
+  messages: TrainAlertMessage[]
+): Set<string> {
+  const affected = new Set<string>();
+  if (!hasTrainAlert) return affected;
+
+  const segmentTokens = segments
+    .map((seg) => `${seg.Line ?? ''} ${seg.Stations ?? ''}`.toUpperCase())
+    .join(' ');
+  const messageText = messages
+    .map((m) => (m.Content ?? '').toUpperCase())
+    .join(' ');
+  const combined = `${segmentTokens} ${messageText}`;
+
+  for (const line of MRT_LRT_LINES) {
+    const matched = line.aliases.some((alias) => {
+      if (alias.length <= 3) {
+        const wordRegex = new RegExp(`\\b${alias}\\b`);
+        return wordRegex.test(combined);
+      }
+      return combined.includes(alias);
+    });
+    if (matched) {
+      affected.add(line.code);
+    }
+  }
+  return affected;
+}
+
 const OFFICE_COORDS: SimplyGoOfficePoint[] = [
   {
-    id: 'raffles-place',
-    name: 'Raffles Place Ticket Office',
+    id: 'ang-mo-kio',
+    name: 'Ang Mo Kio Ticket Office',
     typeLabel: 'Ticket Office',
     supportsPurchase: true,
-    station: 'Raffles Place MRT (NS26 / EW14)',
+    station: 'Ang Mo Kio MRT (NS16)',
     hours: 'Daily · 10:00 AM – 9:00 PM',
-    lat: 1.2839,
-    lng: 103.8515,
+    lat: 1.37,
+    lng: 103.8495,
     category: 'ticket-office',
   },
   {
@@ -103,6 +153,28 @@ const OFFICE_COORDS: SimplyGoOfficePoint[] = [
     category: 'ticket-office',
   },
   {
+    id: 'jurong-east',
+    name: 'Jurong East Service Centre',
+    typeLabel: 'Service Centre',
+    supportsPurchase: false,
+    station: 'Jurong East MRT (NS1 / EW24)',
+    hours: 'Daily · 10:00 AM – 6:00 PM',
+    lat: 1.3332,
+    lng: 103.7423,
+    category: 'service-centre',
+  },
+  {
+    id: 'raffles-place',
+    name: 'Raffles Place Ticket Office',
+    typeLabel: 'Ticket Office',
+    supportsPurchase: true,
+    station: 'Raffles Place MRT (NS26 / EW14)',
+    hours: 'Daily · 10:00 AM – 9:00 PM',
+    lat: 1.2839,
+    lng: 103.8515,
+    category: 'ticket-office',
+  },
+  {
     id: 'serangoon',
     name: 'Serangoon Ticket Office',
     typeLabel: 'Ticket Office',
@@ -111,28 +183,6 @@ const OFFICE_COORDS: SimplyGoOfficePoint[] = [
     hours: 'Daily · 10:00 AM – 9:00 PM',
     lat: 1.3497,
     lng: 103.8736,
-    category: 'ticket-office',
-  },
-  {
-    id: 'ang-mo-kio',
-    name: 'Ang Mo Kio Ticket Office',
-    typeLabel: 'Ticket Office',
-    supportsPurchase: true,
-    station: 'Ang Mo Kio MRT (NS16)',
-    hours: 'Daily · 10:00 AM – 9:00 PM',
-    lat: 1.37,
-    lng: 103.8495,
-    category: 'ticket-office',
-  },
-  {
-    id: 'woodlands',
-    name: 'Woodlands Ticket Office',
-    typeLabel: 'Ticket Office',
-    supportsPurchase: true,
-    station: 'Woodlands MRT (NS9 / TE2)',
-    hours: 'Daily · 10:00 AM – 9:00 PM',
-    lat: 1.4369,
-    lng: 103.7865,
     category: 'ticket-office',
   },
   {
@@ -158,29 +208,29 @@ const OFFICE_COORDS: SimplyGoOfficePoint[] = [
     category: 'service-centre',
   },
   {
-    id: 'jurong-east',
-    name: 'Jurong East Service Centre',
-    typeLabel: 'Service Centre',
-    supportsPurchase: false,
-    station: 'Jurong East MRT (NS1 / EW24)',
-    hours: 'Daily · 10:00 AM – 6:00 PM',
-    lat: 1.3332,
-    lng: 103.7423,
-    category: 'service-centre',
+    id: 'woodlands',
+    name: 'Woodlands Ticket Office',
+    typeLabel: 'Ticket Office',
+    supportsPurchase: true,
+    station: 'Woodlands MRT (NS9 / TE2)',
+    hours: 'Daily · 10:00 AM – 9:00 PM',
+    lat: 1.4369,
+    lng: 103.7865,
+    category: 'ticket-office',
   },
 ];
 
 const REFERENCE_TOWNS: ReferenceTown[] = [
-  { id: 'city', label: 'City / Raffles Place', weatherArea: 'City', lat: 1.2839, lng: 103.8515 },
-  { id: 'orchard', label: 'Orchard / Somerset', weatherArea: 'Orchard', lat: 1.3048, lng: 103.8318 },
-  { id: 'bishan', label: 'Bishan', weatherArea: 'Bishan', lat: 1.3513, lng: 103.8491 },
-  { id: 'serangoon', label: 'Serangoon', weatherArea: 'Serangoon', lat: 1.3497, lng: 103.8736 },
   { id: 'ang-mo-kio', label: 'Ang Mo Kio', weatherArea: 'Ang Mo Kio', lat: 1.37, lng: 103.8495 },
-  { id: 'tampines', label: 'Tampines', weatherArea: 'Tampines', lat: 1.3533, lng: 103.9452 },
   { id: 'bedok', label: 'Bedok', weatherArea: 'Bedok', lat: 1.324, lng: 103.93 },
+  { id: 'bishan', label: 'Bishan', weatherArea: 'Bishan', lat: 1.3513, lng: 103.8491 },
+  { id: 'city', label: 'City / Raffles Place', weatherArea: 'City', lat: 1.2839, lng: 103.8515 },
   { id: 'jurong-east', label: 'Jurong East', weatherArea: 'Jurong East', lat: 1.3332, lng: 103.7423 },
-  { id: 'woodlands', label: 'Woodlands', weatherArea: 'Woodlands', lat: 1.4369, lng: 103.7865 },
+  { id: 'orchard', label: 'Orchard / Somerset', weatherArea: 'Orchard', lat: 1.3048, lng: 103.8318 },
   { id: 'punggol', label: 'Punggol', weatherArea: 'Punggol', lat: 1.4052, lng: 103.9023 },
+  { id: 'serangoon', label: 'Serangoon', weatherArea: 'Serangoon', lat: 1.3497, lng: 103.8736 },
+  { id: 'tampines', label: 'Tampines', weatherArea: 'Tampines', lat: 1.3533, lng: 103.9452 },
+  { id: 'woodlands', label: 'Woodlands', weatherArea: 'Woodlands', lat: 1.4369, lng: 103.7865 },
 ];
 
 function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -466,7 +516,7 @@ export function JourneyStatusStrip({ onNavigate }: JourneyStatusStripProps) {
         setGpsLoading(false);
       },
       () => {
-        setGpsError('Location access was blocked. Allow location in browser settings or pick an area above.');
+        setGpsError('Location access was blocked. Allow location in browser settings or select an area in the Weather dropdown.');
         setGpsLoading(false);
       },
       { enableHighAccuracy: false, timeout: 6000 }
@@ -474,24 +524,28 @@ export function JourneyStatusStrip({ onNavigate }: JourneyStatusStripProps) {
   };
 
   const rainy = activeForecast ? isRainyForecast(activeForecast.forecast) : false;
-  const hasTrainAlert = ltaConfigured && trainStatus !== 1;
+  const hasTrainAlert = Boolean(ltaConfigured && trainStatus !== 1);
+  const affectedLineCodes = useMemo(
+    () => getAffectedLineCodes(hasTrainAlert, trainSegments, trainMessages),
+    [hasTrainAlert, trainSegments, trainMessages]
+  );
 
   return (
     <section
       aria-label="Live Journey Status & Assistance"
-      className="bg-slate-50/80 border-y border-slate-200/80 py-6"
+      className="bg-slate-50/70 border-y border-slate-200/60 py-4"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
           {/* 1. Live Traffic & MRT Status (#1 Visibility of System Status, #9 Error Recovery) */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div className="bg-white/75 border border-slate-200/65 rounded-xl p-3.5 sm:p-4 flex flex-col justify-between gap-2.5">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-[#ebf2f9] text-[#316aa1] flex items-center justify-center shrink-0">
-                  <TrainFront className="w-4 h-4" />
+                <div className="w-7 h-7 rounded-md bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                  <TrainFront className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <h2 className="text-sm font-bold text-[#142333]">
+                  <h2 className="text-xs font-bold uppercase tracking-wide text-slate-700">
                     Live Traffic & MRT Status
                   </h2>
                   <p className="text-[11px] text-slate-500 tabular-nums">
@@ -520,16 +574,32 @@ export function JourneyStatusStrip({ onNavigate }: JourneyStatusStripProps) {
 
             {ltaLoading ? (
               <p className="text-xs text-slate-500 py-1">
-                Checking MRT lines and road conditions...
+                Checking MRT/LRT lines and road conditions...
               </p>
             ) : ltaConfigured === false ? (
-              <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">
-                  <span className="w-2 h-2 rounded-full bg-slate-400" />
-                  <span>Live Feed Not Connected</span>
+              <div className="space-y-2.5">
+                <div className="grid grid-cols-3 gap-1.5" aria-label="Individual MRT and LRT lines awaiting LTA feed">
+                  {MRT_LRT_LINES.map((line) => (
+                    <div
+                      key={line.code}
+                      title={`${line.name} — Awaiting LTA DataMall key`}
+                      className="flex items-center justify-between gap-1 px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px]"
+                    >
+                      <span className="inline-flex items-center gap-1.5 font-bold text-slate-700">
+                        <span
+                          className="w-2 h-2 rounded-full shrink-0"
+                          style={{ backgroundColor: line.color }}
+                        />
+                        <span>{line.code}</span>
+                      </span>
+                      <span className="text-[10px] font-medium text-slate-400">
+                        Pending
+                      </span>
+                    </div>
+                  ))}
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Real-time LTA rail alerts and road incidents appear here once the LTA DataMall key is set on the server.
+                <p className="text-[11px] text-slate-600 leading-relaxed">
+                  Live feed not connected yet — add <code className="px-1 py-0.5 bg-slate-100 rounded text-[#142333] font-semibold">LTA_ACCOUNT_KEY</code> in server environment secrets and restart/redeploy.
                 </p>
               </div>
             ) : ltaError ? (
@@ -556,30 +626,56 @@ export function JourneyStatusStrip({ onNavigate }: JourneyStatusStripProps) {
               </div>
             ) : (
               <div className="space-y-2.5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${
-                      hasTrainAlert
-                        ? 'bg-amber-50 border-amber-300 text-amber-900'
-                        : 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                    }`}
-                  >
-                    <span
-                      className={`w-2 h-2 rounded-full ${
-                        hasTrainAlert ? 'bg-amber-500' : 'bg-emerald-500'
-                      }`}
-                    />
-                    <span>
-                      {hasTrainAlert
-                        ? `Train Alert (${trainSegments.length || 1})`
-                        : 'MRT / LRT Normal'}
-                    </span>
-                  </span>
+                {hasTrainAlert && affectedLineCodes.size === 0 && (
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border bg-amber-50 border-amber-300 text-amber-900">
+                    <span className="w-2 h-2 rounded-full bg-amber-500" />
+                    <span>Train Service Alert Active</span>
+                  </div>
+                )}
 
+                <div className="grid grid-cols-3 gap-1.5" aria-label="Individual MRT and LRT line status">
+                  {MRT_LRT_LINES.map((line) => {
+                    const isLineAlert = affectedLineCodes.has(line.code);
+                    return (
+                      <div
+                        key={line.code}
+                        title={`${line.name}: ${isLineAlert ? 'Service Alert' : 'Normal Service'}`}
+                        className={`flex items-center justify-between gap-1 px-2 py-1 rounded-lg border text-[11px] ${
+                          isLineAlert
+                            ? 'bg-amber-50 border-amber-300 text-amber-950'
+                            : 'bg-emerald-50/70 border-emerald-200/90 text-emerald-900'
+                        }`}
+                      >
+                        <span className="inline-flex items-center gap-1.5 font-bold">
+                          <span
+                            className="w-2 h-2 rounded-full shrink-0"
+                            style={{ backgroundColor: line.color }}
+                          />
+                          <span>{line.code}</span>
+                        </span>
+                        <span
+                          className={`text-[10px] font-semibold ${
+                            isLineAlert ? 'text-amber-800' : 'text-emerald-700'
+                          }`}
+                        >
+                          {isLineAlert ? 'Alert' : 'Normal'}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {hasTrainAlert && trainMessages[0]?.Content && (
+                  <p className="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2 line-clamp-2">
+                    {trainMessages[0].Content}
+                  </p>
+                )}
+
+                <div className="flex items-center justify-between pt-0.5">
                   <button
                     type="button"
                     onClick={() => setShowIncidentsList((prev) => !prev)}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ebf2f9]/70 hover:bg-[#ebf2f9] text-xs font-semibold text-[#316aa1] transition-colors cursor-pointer tabular-nums"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#ebf2f9]/70 hover:bg-[#ebf2f9] text-xs font-semibold text-[#316aa1] transition-colors cursor-pointer tabular-nums"
                   >
                     <CarFront className="w-3.5 h-3.5" />
                     <span>{incidents.length} Road Incidents</span>
@@ -590,12 +686,6 @@ export function JourneyStatusStrip({ onNavigate }: JourneyStatusStripProps) {
                     )}
                   </button>
                 </div>
-
-                {hasTrainAlert && trainMessages[0]?.Content && (
-                  <p className="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2 line-clamp-2">
-                    {trainMessages[0].Content}
-                  </p>
-                )}
 
                 {showIncidentsList && (
                   <div className="max-h-32 overflow-y-auto border-t border-slate-100 pt-2 space-y-1.5">
@@ -620,21 +710,21 @@ export function JourneyStatusStrip({ onNavigate }: JourneyStatusStripProps) {
           </div>
 
           {/* 2. 2-Hour Journey Weather (#7 Persisted Area, #9 Error Recovery, #10 Contextual Help) */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div className="bg-white/75 border border-slate-200/65 rounded-xl p-3.5 sm:p-4 flex flex-col justify-between gap-2.5">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-[#ebf2f9] text-[#316aa1] flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 rounded-md bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
                   {rainy ? (
-                    <CloudRain className="w-4 h-4" />
+                    <CloudRain className="w-3.5 h-3.5" />
                   ) : activeForecast?.forecast.toLowerCase().includes('fair') ? (
-                    <Sun className="w-4 h-4" />
+                    <Sun className="w-3.5 h-3.5" />
                   ) : (
-                    <Cloud className="w-4 h-4" />
+                    <Cloud className="w-3.5 h-3.5" />
                   )}
                 </div>
                 <div>
                   <div className="flex items-center gap-1">
-                    <h2 className="text-sm font-bold text-[#142333]">
+                    <h2 className="text-xs font-bold uppercase tracking-wide text-slate-700">
                       2-Hr Journey Weather
                     </h2>
                     <button
@@ -726,15 +816,15 @@ export function JourneyStatusStrip({ onNavigate }: JourneyStatusStripProps) {
           </div>
 
           {/* 3. Nearest SimplyGo Office (#3 Clear GPS Reset, #7 GPS + Remembered Town, #10 Office Type Help) */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div className="bg-white/75 border border-slate-200/65 rounded-xl p-3.5 sm:p-4 flex flex-col justify-between gap-2.5">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-[#ebf2f9] text-[#316aa1] flex items-center justify-center shrink-0">
-                  <MapPin className="w-4 h-4" />
+                <div className="w-7 h-7 rounded-md bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                  <MapPin className="w-3.5 h-3.5" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1">
-                    <h2 className="text-sm font-bold text-[#142333]">
+                    <h2 className="text-xs font-bold uppercase tracking-wide text-slate-700">
                       Nearest SimplyGo Office
                     </h2>
                     <button
@@ -822,16 +912,17 @@ export function JourneyStatusStrip({ onNavigate }: JourneyStatusStripProps) {
                   }
                   className="text-[#316aa1] hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
-                  <span>Check Stock & Hours</span>
+                  <span>Check Stock & Operating Hours</span>
                   <ArrowRight className="w-3 h-3" />
                 </button>
                 <a
                   href={`https://www.onemap.gov.sg/?lat=${nearestOffice.office.lat}&lng=${nearestOffice.office.lng}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`Get directions to ${nearestOffice.office.name}`}
                   className="text-slate-600 hover:text-[#316aa1] inline-flex items-center gap-1"
                 >
-                  <span>OneMap</span>
+                  <span>Get Directions</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </div>

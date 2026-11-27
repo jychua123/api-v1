@@ -14,7 +14,14 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   res.setHeader('Cache-Control', 'no-store');
-  const ltaKeyConfigured = Boolean(process.env.LTA_ACCOUNT_KEY?.trim());
+  const ltaKeyConfigured = Boolean(
+    (
+      process.env.LTA_ACCOUNT_KEY ||
+      process.env.LTA_DATAMALL_API_KEY ||
+      process.env.LTA_DATAMALL_KEY ||
+      process.env.LTA_API_KEY
+    )?.trim()
+  );
 
   return res.status(200).json({
     ok: true,

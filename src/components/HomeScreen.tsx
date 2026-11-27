@@ -180,8 +180,8 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
       <section className="bg-gradient-to-b from-[#ebf2f9]/85 to-white py-8 lg:py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#142333] leading-tight">
+            <div className="lg:col-span-7 space-y-5">
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-tight text-[#142333] leading-tight">
                 Simplifying journeys across Singapore
               </h1>
 
@@ -199,7 +199,7 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
                       setSearchFocused(true);
                     }}
                     placeholder="Search charms, cards, fares, or MRT stations..."
-                    className="w-full pl-10 pr-9 py-3 bg-white border border-slate-200 focus:border-[#316aa1] rounded-xl text-sm text-[#142333] shadow-xs focus:outline-none"
+                    className="w-full pl-10 pr-9 py-3.5 bg-white border border-slate-300/90 focus:border-[#316aa1] rounded-xl text-sm text-[#142333] shadow-sm focus:outline-none"
                     aria-label="Search SimplyGo functions and cards"
                   />
                   {searchQuery ? (
@@ -297,54 +297,61 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
                 )}
               </div>
 
-              {/* Clean Minimal Links */}
-              <div className="flex flex-wrap items-center gap-5 text-xs font-semibold text-[#316aa1]">
-                <a href="#cards-charms-hub" className="hover:underline">
-                  Cards & Charms Stock →
+              {/* Single Primary CTA + Lightweight Text Links */}
+              <div className="flex flex-wrap items-center gap-4 pt-0.5">
+                <a
+                  href="#cards-charms-hub"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#316aa1] hover:bg-[#255582] text-white text-sm font-semibold rounded-lg transition-colors shadow-xs"
+                >
+                  <span>Browse Cards & Stock</span>
+                  <ArrowRight className="w-4 h-4" />
                 </a>
-                <a href="#simplygo-app-hub" className="hover:underline">
+                <a
+                  href="#simplygo-app-hub"
+                  className="text-xs font-semibold text-slate-600 hover:text-[#316aa1] hover:underline"
+                >
                   SimplyGo App →
                 </a>
                 <button
                   type="button"
                   onClick={() => onNavigate('services')}
-                  className="hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-slate-600 hover:text-[#316aa1] hover:underline cursor-pointer"
                 >
                   Fare Calculator →
                 </button>
               </div>
             </div>
 
-            {/* Right: Clean Compact Highlight */}
+            {/* Right: De-emphasised Companion Carousel */}
             <div
-              className="lg:col-span-6 relative rounded-2xl overflow-hidden border border-slate-200/80 bg-[#0c1a27] shadow-sm"
+              className="lg:col-span-5 relative rounded-2xl overflow-hidden border border-slate-200/75 bg-white"
               onMouseEnter={() => setCarouselPaused(true)}
               onMouseLeave={() => setCarouselPaused(false)}
               aria-label="Featured SimplyGo Highlights"
             >
-              <div className="relative aspect-[16/7] w-full overflow-hidden">
+              <div className="relative aspect-[16/8] w-full overflow-hidden bg-slate-100">
                 <ResilientImage
                   src={currentSlide.desktopImage}
                   alt={currentSlide.title}
                   fallbackLabel={currentSlide.title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0c1a27]/90 via-[#0c1a27]/45 to-transparent px-5 pt-10 pb-3.5 flex items-end justify-between gap-3">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#142333]/80 via-[#142333]/35 to-transparent px-4 pt-8 pb-3 flex items-end justify-between gap-2">
                   <div className="text-white min-w-0">
-                    <p className="text-[11px] font-medium text-[#9ec7f0]">
+                    <p className="text-[11px] font-medium text-slate-200">
                       {currentSlide.accentNote} · {slideIndex + 1}/{HERO_SLIDES.length}
                     </p>
-                    <h2 className="text-sm sm:text-base font-bold text-white truncate">
+                    <h2 className="text-sm font-bold text-white truncate">
                       {currentSlide.title}
                     </h2>
                   </div>
                   <button
                     type="button"
                     onClick={() => onNavigate(currentSlide.targetScreen)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#3f84c5] hover:bg-[#316aa1] text-white text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 bg-white/90 hover:bg-white text-[#142333] text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <span>{currentSlide.ctaLabel}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3 h-3" />
                   </button>
                 </div>
 
@@ -355,24 +362,24 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
                       (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
                     )
                   }
-                  className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-[#0c1a27] flex items-center justify-center transition-colors cursor-pointer"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/75 hover:bg-white text-[#142333] flex items-center justify-center transition-colors cursor-pointer"
                   aria-label="Previous announcement"
                 >
-                  <ChevronLeft className="w-4 h-4" />
+                  <ChevronLeft className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() =>
                     setSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length)
                   }
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-[#0c1a27] flex items-center justify-center transition-colors cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/75 hover:bg-white text-[#142333] flex items-center justify-center transition-colors cursor-pointer"
                   aria-label="Next announcement"
                 >
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight className="w-3.5 h-3.5" />
                 </button>
               </div>
 
-              <div className="bg-[#0c1a27] py-2 flex items-center justify-center gap-1.5">
+              <div className="bg-slate-50 border-t border-slate-200/70 py-1.5 flex items-center justify-center gap-1.5">
                 {HERO_SLIDES.map((slide, idx) => (
                   <button
                     key={slide.id}
@@ -381,8 +388,8 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
                     aria-label={`View slide ${idx + 1}: ${slide.title}`}
                     className={`h-1.5 rounded-full transition-all cursor-pointer ${
                       idx === slideIndex
-                        ? 'w-6 bg-[#3f84c5]'
-                        : 'w-1.5 bg-slate-500 hover:bg-slate-300'
+                        ? 'w-5 bg-[#316aa1]'
+                        : 'w-1.5 bg-slate-300 hover:bg-slate-400'
                     }`}
                   />
                 ))}
@@ -466,35 +473,55 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
             </div>
           )}
 
-          {/* Airy Product Cards Grid (Title + Visual + Status + Price only) */}
+          {/* Symmetrical Product Cards Grid */}
           <div
             className={`grid grid-cols-1 sm:grid-cols-2 ${
-              visibleDesigns.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+              visibleDesigns.length === 2
+                ? 'lg:grid-cols-2'
+                : visibleDesigns.length === 3
+                ? 'lg:grid-cols-3'
+                : 'lg:grid-cols-4'
             } gap-5`}
           >
             {visibleDesigns.map((item) => {
               const stockInfo = officeStockMap[item.id];
-              const isSoldOut = stockInfo?.status === 'sold-out';
+              const isSoldOutHere = stockInfo?.status === 'sold-out';
+              const alternateOffices = isSoldOutHere
+                ? TICKET_OFFICES.filter((office) => {
+                    if (office.id === selectedOffice.id) return false;
+                    const s = TICKET_OFFICE_STOCK[office.id]?.[item.id]?.status;
+                    return s === 'available' || s === 'low';
+                  })
+                : [];
+              const soldOutEverywhere =
+                isSoldOutHere && alternateOffices.length === 0;
 
               return (
-                <button
+                <div
                   key={item.id}
-                  type="button"
                   onClick={() => setSelectedDesign(item)}
-                  className={`group text-left bg-white border rounded-2xl p-4 transition-all hover:shadow-md flex flex-col justify-between cursor-pointer ${
-                    isSoldOut
-                      ? 'border-slate-200 opacity-90'
-                      : 'border-slate-200 hover:border-[#3f84c5]'
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedDesign(item);
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  className={`group text-left bg-white border rounded-2xl p-4 sm:p-5 transition-all hover:shadow-md flex flex-col justify-between cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#316aa1] ${
+                    soldOutEverywhere
+                      ? 'border-slate-200 opacity-85'
+                      : 'border-slate-200 hover:border-[#316aa1] shadow-sm'
                   }`}
                 >
                   <div>
-                    <div className="relative h-36 rounded-xl bg-[#ebf2f9]/50 flex items-center justify-center p-3 overflow-hidden mb-3.5">
+                    <div className="relative h-40 rounded-xl bg-[#ebf2f9]/55 flex items-center justify-center p-3 overflow-hidden mb-3.5">
                       <ResilientImage
                         src={item.image}
                         alt={item.name}
                         fallbackLabel={item.name}
-                        className={`max-h-28 w-auto object-contain transition-transform duration-200 group-hover:scale-105 ${
-                          isSoldOut ? 'grayscale opacity-75' : ''
+                        className={`max-h-32 w-auto object-contain transition-transform duration-200 group-hover:scale-105 ${
+                          soldOutEverywhere ? 'grayscale opacity-70' : ''
                         }`}
                       />
                       {item.videoUrl && (
@@ -505,34 +532,54 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
                       )}
                     </div>
 
-                    <h3 className="text-sm sm:text-base font-bold text-[#142333] group-hover:text-[#316aa1] transition-colors line-clamp-2">
+                    <h3 className="text-lg font-bold text-[#142333] group-hover:text-[#316aa1] transition-colors leading-snug line-clamp-2">
                       {item.name}
                     </h3>
                   </div>
 
                   <div className="mt-3.5 pt-3 border-t border-slate-100 space-y-2.5">
                     {stockInfo ? (
-                      <StockStatusIndicator
-                        status={stockInfo.status}
-                        detail={stockInfo.note}
-                        compact
-                      />
+                      <div className="space-y-1.5">
+                        <StockStatusIndicator
+                          status={stockInfo.status}
+                          detail={stockInfo.note}
+                          compact
+                        />
+                        {isSoldOutHere && alternateOffices.length > 0 && (
+                          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                            <span className="text-slate-500">Available at:</span>
+                            {alternateOffices.map((alt) => (
+                              <button
+                                key={alt.id}
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setSelectedOfficeId(alt.id);
+                                }}
+                                className="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-[#ebf2f9] text-[#316aa1] font-semibold transition-colors cursor-pointer"
+                              >
+                                {alt.name.replace(' Ticket Office', '')}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     ) : (
-                      <p className="text-xs font-medium text-emerald-800">
+                      <p className="text-xs font-semibold text-emerald-800">
                         Apply via Singpass
                       </p>
                     )}
 
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-slate-600 tabular-nums truncate pr-2">
+                    <div className="flex items-center justify-between pt-1">
+                      <span className="text-sm font-extrabold text-[#142333] tabular-nums truncate pr-2">
                         {item.priceOrFee}
                       </span>
-                      <span className="font-semibold text-[#316aa1] shrink-0">
+                      <span className="text-xs font-semibold text-[#316aa1] shrink-0">
                         Details →
                       </span>
                     </div>
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>
@@ -543,10 +590,10 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
               onClick={() =>
                 onNavigate('cards', { cardTab: categoryMeta.cardTab })
               }
-              className="text-xs font-semibold text-[#316aa1] hover:underline inline-flex items-center gap-1 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#316aa1] hover:bg-[#255582] text-white text-xs sm:text-sm font-semibold rounded-lg transition-colors shadow-xs cursor-pointer"
             >
               <span>{categoryMeta.ctaLabel}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -576,28 +623,37 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
                     <button
                       key={feature.id}
                       type="button"
-                      onClick={() => setActiveFeatureId(feature.id)}
-                      className={`text-left p-3 rounded-xl border transition-all flex items-center gap-2.5 cursor-pointer ${
+                      onMouseEnter={() => setActiveFeatureId(feature.id)}
+                      onFocus={() => setActiveFeatureId(feature.id)}
+                      onClick={() =>
+                        onNavigate('app', { appFeature: feature.id })
+                      }
+                      className={`group text-left p-3 rounded-xl border transition-all flex items-center justify-between gap-2 cursor-pointer ${
                         isSelected
                           ? 'bg-white border-[#316aa1] shadow-xs'
-                          : 'bg-white/75 border-slate-200/80 hover:bg-white'
+                          : 'bg-white/80 border-slate-200/80 hover:bg-white hover:border-[#316aa1]'
                       }`}
                     >
-                      <div className="w-8 h-8 rounded-lg bg-[#ebf2f9] flex items-center justify-center shrink-0 p-1.5">
-                        <ResilientImage
-                          src={feature.icon}
-                          alt={feature.title}
-                          fallbackLabel={feature.shortTitle}
-                          className="w-full h-full object-contain"
-                        />
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-8 h-8 rounded-lg bg-[#ebf2f9] flex items-center justify-center shrink-0 p-1.5">
+                          <ResilientImage
+                            src={feature.icon}
+                            alt={feature.title}
+                            fallbackLabel={feature.shortTitle}
+                            className="w-full h-full object-contain"
+                          />
+                        </div>
+                        <span
+                          className={`text-xs sm:text-sm font-bold leading-tight truncate ${
+                            isSelected
+                              ? 'text-[#316aa1]'
+                              : 'text-[#142333] group-hover:text-[#316aa1]'
+                          }`}
+                        >
+                          {feature.shortTitle}
+                        </span>
                       </div>
-                      <span
-                        className={`text-xs sm:text-sm font-bold leading-tight ${
-                          isSelected ? 'text-[#316aa1]' : 'text-[#142333]'
-                        }`}
-                      >
-                        {feature.shortTitle}
-                      </span>
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#316aa1] shrink-0 transition-colors" />
                     </button>
                   );
                 })}
@@ -611,7 +667,7 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
                   }
                   className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#316aa1] hover:bg-[#255582] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
                 >
-                  <span>Try {activeFeature.shortTitle}</span>
+                  <span>Learn more about the app</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <a
@@ -663,11 +719,11 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
         </div>
       </section>
 
-      {/* 4. Minimal Assistance Strip */}
-      <section className="py-10 lg:py-12 bg-white">
+      {/* 4. Secondary Assistance Strip */}
+      <section className="py-7 lg:py-8 bg-slate-50/50 border-t border-slate-200/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-3 mb-5">
-            <h2 className="text-xl font-bold tracking-tight text-[#142333]">
+          <div className="flex items-center justify-between gap-3 mb-3">
+            <h2 className="text-sm font-bold uppercase tracking-wide text-slate-600">
               Locations & Support
             </h2>
             <button
@@ -680,7 +736,7 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
             </button>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
             {ASSISTANCE_TILES.map((tile) => (
               <button
                 key={tile.id}
@@ -688,17 +744,17 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
                 onClick={() =>
                   onNavigate('locations', { assistanceCategory: tile.category })
                 }
-                className="group text-left bg-white border border-slate-200 hover:border-[#3f84c5] rounded-xl p-4 transition-all hover:shadow-sm flex items-center gap-3.5 cursor-pointer"
+                className="group text-left bg-transparent hover:bg-white/80 rounded-xl p-2.5 transition-colors flex items-center gap-3 cursor-pointer"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#ebf2f9]/70 flex items-center justify-center p-2 shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-slate-100/90 group-hover:bg-[#ebf2f9] flex items-center justify-center p-1.5 shrink-0 transition-colors">
                   <ResilientImage
                     src={tile.image}
                     alt={tile.title}
                     fallbackLabel={tile.title}
-                    className="max-h-9 w-auto object-contain"
+                    className="max-h-6 w-auto object-contain"
                   />
                 </div>
-                <span className="text-xs sm:text-sm font-bold text-[#142333] group-hover:text-[#316aa1] transition-colors leading-snug">
+                <span className="text-xs font-semibold text-slate-600 group-hover:text-[#316aa1] group-hover:underline transition-colors leading-snug">
                   {tile.title}
                 </span>
               </button>
@@ -838,12 +894,12 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
       )}
 
       <DiscussionEmbed
-        shortname='simplygo-uiux'
+        shortname='simplygo-api'
         config={{
           url: typeof window !== 'undefined' ? window.location.href : 'https://simplygo.com.sg/',
           identifier: 'simplygo-home',
           title: 'SimplyGo — Transit & Travel Card Platform',
-          language: 'en',
+          language: 'EN',
         }}
       />
     </div>

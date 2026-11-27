@@ -23,7 +23,12 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const accountKey = process.env.LTA_ACCOUNT_KEY?.trim();
+  const accountKey = (
+    process.env.LTA_ACCOUNT_KEY ||
+    process.env.LTA_DATAMALL_API_KEY ||
+    process.env.LTA_DATAMALL_KEY ||
+    process.env.LTA_API_KEY
+  )?.trim();
   if (!accountKey) {
     res.setHeader('Cache-Control', 'no-store');
     return res.status(503).json({

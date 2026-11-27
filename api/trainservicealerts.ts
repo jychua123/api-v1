@@ -30,7 +30,12 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const accountKey = process.env.LTA_ACCOUNT_KEY?.trim();
+  const accountKey = (
+    process.env.LTA_ACCOUNT_KEY ||
+    process.env.LTA_DATAMALL_API_KEY ||
+    process.env.LTA_DATAMALL_KEY ||
+    process.env.LTA_API_KEY
+  )?.trim();
   if (!accountKey) {
     res.setHeader('Cache-Control', 'no-store');
     return res.status(503).json({
@@ -72,7 +77,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     };
 
     const value = payload?.value ?? {};
-    const status = typeof value.Status === 'number' ? value.Status : 1;
+    const parsedStatus = Number(value.Status);
+    const status = Number.isFinite(parsedStatus) && parsedStatus > 0 ? parsedStatus : 1;
     const affectedSegments = Array.isArray(value.AffectedSegments)
       ? value.AffectedSegments
       : [];

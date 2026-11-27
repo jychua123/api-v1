@@ -277,9 +277,10 @@ export function OnlineServicesView({ onNavigate }: OnlineServicesViewProps) {
                   Check Concession Application Status
                 </h2>
                 <p className="text-sm text-slate-500 mt-1">
-                  Enter your reference ID or click a sample ID below to test:
+                  Find your <span className="font-mono font-semibold text-[#142333]">SG-YYYY-NNNNN</span> reference ID in your SimplyGo confirmation email or SMS sent when you applied.
                 </p>
-                <div className="flex flex-wrap gap-1.5 mt-2">
+                <div className="flex flex-wrap items-center gap-1.5 mt-2">
+                  <span className="text-xs text-slate-500">Try sample IDs:</span>
                   {Object.keys(STATUS_RECORDS).map((sampleId) => (
                     <button
                       key={sampleId}
@@ -290,7 +291,7 @@ export function OnlineServicesView({ onNavigate }: OnlineServicesViewProps) {
                       }}
                       className="px-2.5 py-1 rounded-md bg-[#ebf2f9] hover:bg-[#dce8f5] font-mono text-xs font-semibold text-[#316aa1] cursor-pointer"
                     >
-                      Try {sampleId}
+                      {sampleId}
                     </button>
                   ))}
                 </div>
@@ -301,7 +302,7 @@ export function OnlineServicesView({ onNavigate }: OnlineServicesViewProps) {
                   type="text"
                   value={refInput}
                   onChange={(e) => setRefInput(e.target.value)}
-                  placeholder="SG-2026-88412"
+                  placeholder="e.g. SG-2026-88412"
                   className="flex-1 px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm font-mono focus:outline-none focus:border-[#316aa1]"
                   aria-label="Application reference number"
                 />
