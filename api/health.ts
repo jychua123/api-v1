@@ -22,6 +22,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     ltaKeyConfigured,
     endpoints: [
       '/api/health',
+      '/api/rainfall',
       '/api/trafficincidents',
       '/api/trainservicealerts',
     ],

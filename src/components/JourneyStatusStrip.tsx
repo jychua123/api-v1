@@ -49,6 +49,14 @@ interface WeatherAreaForecast {
   forecast: string;
 }
 
+interface RainfallStation {
+  id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  valueMm: number;
+}
+
 interface SimplyGoOfficePoint {
   id: string;
   name: string;
@@ -223,11 +231,12 @@ export function JourneyStatusStrip({ onNavigate }: JourneyStatusStripProps) {
   const [incidents, setIncidents] = useState<TrafficIncident[]>([]);
   const [showIncidentsList, setShowIncidentsList] = useState(false);
 
-  // 2-Hour Weather Forecast state
+  // 2-Hour Weather Forecast + Live Rainfall state
   const [weatherLoading, setWeatherLoading] = useState(true);
   const [weatherForecasts, setWeatherForecasts] = useState<WeatherAreaForecast[]>([]);
   const [weatherWindow, setWeatherWindow] = useState<string>('');
   const [weatherError, setWeatherError] = useState<string | null>(null);
+  const [rainfallStations, setRainfallStations] = useState<RainfallStation[]>([]);
   const [showWeatherHelp, setShowWeatherHelp] = useState(false);
 
   // Nearest SimplyGo Office + Area state (persisted for daily commuters)
@@ -321,13 +330,15 @@ export function JourneyStatusStrip({ onNavigate }: JourneyStatusStripProps) {
     setWeatherLoading(true);
     setWeatherError(null);
     try {
-      const res = await fetch(
-        'https://api-open.data.gov.sg/v2/real-time/api/two-hr-forecast'
-      );
-      if (!res.ok) {
+      const [forecastRes, rainfallRes] = await Promise.all([
+        fetch('https://api-open.data.gov.sg/v2/real-time/api/two-hr-forecast'),
+        fetch('/api/rainfall').catch(() => null),
+      ]);
+
+      if (!forecastRes.ok) {
         throw new Error('Weather API unavailable');
       }
-      const json = (await res.json()) as {
+      const json = (await forecastRes.json()) as {
         code?: number;
         data?: {
           items?: Array<{
@@ -353,6 +364,16 @@ export function JourneyStatusStrip({ onNavigate }: JourneyStatusStripProps) {
         setWeatherWindow(
           `${fmt(latest.valid_period.start)} – ${fmt(latest.valid_period.end)}`
         );
+      }
+
+      if (rainfallRes && rainfallRes.ok) {
+        const rainJson = (await rainfallRes.json()) as {
+          ok?: boolean;
+          stations?: RainfallStation[];
+        };
+        if (rainJson.ok && Array.isArray(rainJson.stations)) {
+          setRainfallStations(rainJson.stations);
+        }
       }
     } catch {
       setWeatherError('Could not load the 2-hour weather forecast.');
@@ -398,6 +419,25 @@ export function JourneyStatusStrip({ onNavigate }: JourneyStatusStripProps) {
       weatherForecasts[0];
     return match;
   }, [weatherForecasts, activeTown.weatherArea]);
+
+  const nearestRainfall = useMemo(() => {
+    if (rainfallStations.length === 0) return null;
+    let best = rainfallStations[0];
+    let bestDist = Infinity;
+    for (const st of rainfallStations) {
+      const d = haversineKm(
+        userOrigin.lat,
+        userOrigin.lng,
+        st.latitude,
+        st.longitude
+      );
+      if (d < bestDist) {
+        bestDist = d;
+        best = st;
+      }
+    }
+    return best;
+  }, [rainfallStations, userOrigin.lat, userOrigin.lng]);
 
   const handleUseGps = () => {
     if (!navigator.geolocation) {
@@ -653,29 +693,33 @@ export function JourneyStatusStrip({ onNavigate }: JourneyStatusStripProps) {
               </div>
             ) : (
               <div className="space-y-1.5">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${
-                      rainy
+                      rainy || (nearestRainfall?.valueMm ?? 0) > 0
                         ? 'bg-amber-50 border-amber-200 text-amber-900'
                         : 'bg-emerald-50 border-emerald-200 text-emerald-800'
                     }`}
                   >
                     <span
                       className={`w-2 h-2 rounded-full ${
-                        rainy ? 'bg-amber-500' : 'bg-emerald-500'
+                        rainy || (nearestRainfall?.valueMm ?? 0) > 0
+                          ? 'bg-amber-500'
+                          : 'bg-emerald-500'
                       }`}
                     />
                     <span>{activeForecast.forecast}</span>
                   </span>
-                  <span className="text-xs text-slate-500">
-                    in {activeForecast.area}
-                  </span>
+                  {nearestRainfall && (
+                    <span className="text-xs font-semibold text-[#316aa1] tabular-nums">
+                      {nearestRainfall.valueMm.toFixed(1)} mm · {nearestRainfall.name}
+                    </span>
+                  )}
                 </div>
                 <p className="text-xs text-slate-600">
-                  {rainy
+                  {rainy || (nearestRainfall?.valueMm ?? 0) > 0
                     ? 'Allow extra commuting time and use sheltered MRT walkways.'
-                    : 'Clear conditions for bus stops and MRT transfers.'}
+                    : `Dry in ${activeForecast.area} — normal bus & MRT transfers.`}
                 </p>
               </div>
             )}

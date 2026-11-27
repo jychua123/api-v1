@@ -3,6 +3,7 @@ import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import healthHandler from './api/health.ts';
+import rainfallHandler from './api/rainfall.ts';
 import trafficIncidentsHandler from './api/trafficincidents.ts';
 import trainServiceAlertsHandler from './api/trainservicealerts.ts';
 
@@ -15,6 +16,10 @@ async function startServer() {
 
   app.all('/api/health', (req, res) => {
     void healthHandler(req, res);
+  });
+
+  app.all('/api/rainfall', (req, res) => {
+    void rainfallHandler(req, res);
   });
 
   app.all('/api/trafficincidents', (req, res) => {
