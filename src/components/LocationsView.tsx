@@ -24,6 +24,7 @@ import {
 
 interface LocationsViewProps {
   initialCategory: AssistanceCategory;
+  initialSearch?: string;
   onNavigate: (screen: ScreenId) => void;
 }
 
@@ -39,11 +40,12 @@ const REGIONS = ['All', 'Central', 'East', 'West', 'North', 'North-East'] as con
 
 export function LocationsView({
   initialCategory,
+  initialSearch = '',
   onNavigate,
 }: LocationsViewProps) {
   const [category, setCategory] = useState<AssistanceCategory>(initialCategory);
   const [regionFilter, setRegionFilter] = useState<string>('All');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialSearch);
 
   const [enquiryName, setEnquiryName] = useState('');
   const [enquiryEmail, setEnquiryEmail] = useState('');

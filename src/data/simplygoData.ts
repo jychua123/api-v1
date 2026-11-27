@@ -20,6 +20,15 @@ export type AssistanceCategory =
   | 'kiosk'
   | 'contact';
 
+export type CommuterCategory = 'adult' | 'student' | 'seniorPwd' | 'wtcs';
+
+export interface FareCalculatorPreset {
+  commuterType?: CommuterCategory;
+  boardingStopId?: string;
+  alightingStopId?: string;
+  pre745am?: boolean;
+}
+
 export const SIMPLYGO_ASSETS = {
   logo: 'https://simplygo.com.sg/media/iurly10t/group-500366.png',
   favicon: 'https://simplygo.com.sg/media/u05gvdrm/favicon.png',

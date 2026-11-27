@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   AppFeatureId,
   AssistanceCategory,
+  FareCalculatorPreset,
   INITIAL_ACCOUNTS,
   ScreenId,
   TransitCardAccount,
@@ -24,6 +25,11 @@ export default function App() {
   >('ezlink');
   const [selectedAssistance, setSelectedAssistance] =
     useState<AssistanceCategory>('all');
+  const [locationSearchPreset, setLocationSearchPreset] = useState<string>('');
+  const [fareCalcPreset, setFareCalcPreset] = useState<
+    FareCalculatorPreset | undefined
+  >(undefined);
+  const [navVersion, setNavVersion] = useState(0);
   const [accounts, setAccounts] =
     useState<TransitCardAccount[]>(INITIAL_ACCOUNTS);
 
@@ -33,6 +39,8 @@ export default function App() {
       appFeature?: AppFeatureId;
       cardTab?: 'ezlink' | 'charms' | 'concession' | 'motoring';
       assistanceCategory?: AssistanceCategory;
+      locationSearch?: string;
+      fareCalculator?: FareCalculatorPreset;
     }
   ) => {
     if (options?.appFeature) setSelectedAppFeature(options.appFeature);
@@ -42,6 +50,13 @@ export default function App() {
     } else if (screen === 'locations') {
       setSelectedAssistance('all');
     }
+    if (screen === 'locations') {
+      setLocationSearchPreset(options?.locationSearch ?? '');
+    }
+    if (screen === 'services') {
+      setFareCalcPreset(options?.fareCalculator);
+    }
+    setNavVersion((v) => v + 1);
     setActiveScreen(screen);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -107,6 +122,8 @@ export default function App() {
 
         {activeScreen === 'services' && (
           <OnlineServicesView
+            key={`services-${navVersion}`}
+            initialFarePreset={fareCalcPreset}
             onNavigate={(screen, feature) =>
               navigate(screen, feature ? { appFeature: feature } : undefined)
             }
@@ -115,8 +132,9 @@ export default function App() {
 
         {activeScreen === 'locations' && (
           <LocationsView
-            key={selectedAssistance}
+            key={`locations-${navVersion}`}
             initialCategory={selectedAssistance}
+            initialSearch={locationSearchPreset}
             onNavigate={(screen) => navigate(screen)}
           />
         )}

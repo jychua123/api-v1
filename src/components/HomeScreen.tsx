@@ -15,8 +15,8 @@ import {
   AssistanceCategory,
   CARD_CHARM_DESIGNS,
   CardCharmDesign,
+  FareCalculatorPreset,
   HERO_SLIDES,
-  QUICK_SEARCH_ITEMS,
   SIMPLYGO_ASSETS,
   ScreenId,
   TICKET_OFFICES,
@@ -28,6 +28,7 @@ import {
   StockStatusLegend,
 } from './StockStatusIndicator';
 import { JourneyStatusStrip } from './JourneyStatusStrip';
+import { SiteSearchResult, searchSiteData } from '../utils/siteSearch';
 
 interface HomeScreenProps {
   onNavigate: (
@@ -36,15 +37,17 @@ interface HomeScreenProps {
       appFeature?: AppFeatureId;
       cardTab?: 'ezlink' | 'charms' | 'concession' | 'motoring';
       assistanceCategory?: AssistanceCategory;
+      locationSearch?: string;
+      fareCalculator?: FareCalculatorPreset;
     }
   ) => void;
 }
 
 const POPULAR_SEARCHES = [
+  { label: 'Student Fare', query: 'student fare' },
+  { label: 'Somerset', query: 'somerset' },
+  { label: 'Tampines to City Hall', query: 'tampines to city hall' },
   { label: 'Latest Charms', query: 'charm' },
-  { label: 'Fare Calculator', query: 'fare' },
-  { label: 'Auto Top-Up', query: 'top up' },
-  { label: 'Concession Status', query: 'status' },
 ];
 
 const CATEGORY_META: Record<
@@ -141,14 +144,13 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
   const officeStockMap = TICKET_OFFICE_STOCK[selectedOffice.id] ?? {};
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
-  const searchResults = normalizedQuery
-    ? QUICK_SEARCH_ITEMS.filter(
-        (item) =>
-          item.label.toLowerCase().includes(normalizedQuery) ||
-          item.keywords.toLowerCase().includes(normalizedQuery) ||
-          item.category.toLowerCase().includes(normalizedQuery)
-      ).slice(0, 6)
-    : [];
+  const searchResults = normalizedQuery ? searchSiteData(searchQuery) : [];
+
+  const selectSearchResult = (item: SiteSearchResult) => {
+    setSearchQuery('');
+    setSearchFocused(false);
+    onNavigate(item.screen, item.options);
+  };
 
   const visibleDesigns = CARD_CHARM_DESIGNS.filter(
     (d) => d.category === activeCardCategory
@@ -198,9 +200,15 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
                       setSearchQuery(e.target.value);
                       setSearchFocused(true);
                     }}
-                    placeholder="Search charms, cards, fares, or MRT stations..."
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && searchResults.length > 0) {
+                        e.preventDefault();
+                        selectSearchResult(searchResults[0]);
+                      }
+                    }}
+                    placeholder="Search student fare, Somerset, stations, or charms..."
                     className="w-full pl-10 pr-9 py-3.5 bg-white border border-slate-300/90 focus:border-[#316aa1] rounded-xl text-sm text-[#142333] shadow-sm focus:outline-none"
-                    aria-label="Search SimplyGo functions and cards"
+                    aria-label="Search SimplyGo functions, fares, stations, and offices"
                   />
                   {searchQuery ? (
                     <button
@@ -225,11 +233,11 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
                 </div>
 
                 {searchFocused && (
-                  <div className="absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-lg z-30 overflow-hidden">
+                  <div className="absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-lg z-30 overflow-hidden max-h-96 overflow-y-auto">
                     {!normalizedQuery ? (
                       <div className="p-3.5 space-y-2">
                         <p className="text-xs font-medium text-slate-500">
-                          Quick lookups
+                          Try searching fares, stations, or locations
                         </p>
                         <div className="flex flex-wrap gap-1.5">
                           {POPULAR_SEARCHES.map((item) => (
@@ -268,23 +276,18 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
                           <li key={item.id}>
                             <button
                               type="button"
-                              onClick={() => {
-                                setSearchQuery('');
-                                setSearchFocused(false);
-                                onNavigate(item.screen, {
-                                  appFeature: item.appFeature,
-                                  cardTab: item.cardTab,
-                                  assistanceCategory: item.assistanceCategory,
-                                });
-                              }}
+                              onClick={() => selectSearchResult(item)}
                               className="w-full text-left px-4 py-2.5 hover:bg-[#ebf2f9]/65 flex items-center justify-between gap-3 transition-colors cursor-pointer"
                             >
-                              <div>
-                                <span className="text-[11px] font-medium text-[#3f84c5] block">
+                              <div className="min-w-0">
+                                <span className="text-[11px] font-semibold text-[#3f84c5] block">
                                   {item.category}
                                 </span>
-                                <span className="text-sm font-semibold text-[#142333]">
-                                  {item.label}
+                                <span className="text-sm font-bold text-[#142333] block truncate">
+                                  {item.title}
+                                </span>
+                                <span className="text-xs text-slate-600 block truncate mt-0.5">
+                                  {item.subtitle}
                                 </span>
                               </div>
                               <ArrowRight className="w-4 h-4 text-[#316aa1] shrink-0" />
